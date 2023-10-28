@@ -59,4 +59,5 @@ puts token
       - redirect_uri: your webhook URL
 3. You should retrieve your token pair from Apple
 
-If Phase 2 doesn't work, it is likely that your Team ID, Key ID or P8-Key are invalid.
+If Phase 2 doesn't work, it is likely that your Team ID, Key ID or P8-Key are invalid.  
+Verify the generated client_secret using [jwt.io](https://jwt.io) and verify whether your Key ID, Team ID and Service ID match.
