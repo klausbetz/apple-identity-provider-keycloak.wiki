@@ -1,1 +1,1 @@
-[Troubleshooting](troubleshooting)
+[Troubleshooting](Troubleshooting-the-configuration-from-Apple)
