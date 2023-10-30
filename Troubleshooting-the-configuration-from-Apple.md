@@ -49,7 +49,7 @@ puts token
 ```
    - Paste your P8 Key into `key.txt` in the same directory
    - Execute `ruby client_secret.rb` to retrive your `client_secret`
-2. Send the Token-Request to `POST https://appleid.apple.com/auth/token`
+2. Send the Token-Request using Postman to `POST https://appleid.apple.com/auth/token`
    - `x-www-form-urlencoded` body
    - Set following attributes
       - client_secret
