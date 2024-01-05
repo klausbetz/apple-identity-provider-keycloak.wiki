@@ -1,5 +1,3 @@
-# Do you need token-exchange?
-
 Before we answer this question, let's first understand what token-exchange really is in this context.
 
 **What is token-exchange?**
