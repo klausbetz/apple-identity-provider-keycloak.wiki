@@ -34,6 +34,8 @@ Download the p8 Key file and keep it in a safe place.
 Following the three steps above you should have Team ID, Service ID, Key ID and p8 Key.  
 Go ahead an paste these values in the Keycloak configuration and try to login using SIWA on your realm via Keycloak's built-in account-console (`https://auth.example.com/realms/test/account`).
 
+If you're interested, you can find a more detailed guide from [Okta here](https://developer.okta.com/blog/2019/06/04/what-the-heck-is-sign-in-with-apple#how-sign-in-with-apple-works-hint-it-uses-oauth-and-oidc).
+
 ### Troubleshooting
 
 - `invalid_client` error from Apple: consult this [guide](Troubleshooting-the-configuration-from-Apple) to find out whether the configuration within your Apple Developer portal is valid. You likely need to repeat steps 1-3 of this guide.  
