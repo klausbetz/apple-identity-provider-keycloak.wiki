@@ -24,7 +24,7 @@ If you see the Apple Login Form ...
 ```ruby
 require 'jwt'
 
-key_file = 'key.txt'
+key_file = 'path/to/AuthKey_XYZ.p8'
 team_id = ''
 client_id = ''
 key_id = ''
@@ -47,7 +47,6 @@ token = JWT.encode claims, ecdsa_key, 'ES256', headers
 
 puts token
 ```
-   - Paste your P8 Key into `key.txt` in the same directory
    - Execute `ruby client_secret.rb` to retrive your `client_secret`
 2. Send the Token-Request using Postman to `POST https://appleid.apple.com/auth/token`
    - `x-www-form-urlencoded` body
