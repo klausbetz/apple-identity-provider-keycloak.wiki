@@ -1,3 +1,18 @@
+## Common issues
+
+- `invalid_client` error from Apple: consult the steps below (_Verify the configuration manually_) to find out whether the configuration within your Apple Developer portal is valid. You likely need to repeat steps 1-3 of this guide.  
+- `Invalid redirect_uri`: Check the URLs in your Service ID in the Apple Developer portal. These need to match your Keycloak realm.  
+- `Confusing Bundle ID and Service ID`: The ID that started the auth-flow should be used throughout the whole login flow, otherwise you will receive `invalid_client` errors from Apple.  
+This is mostly relevant when testing the configuration manually using this [guide](Troubleshooting-the-configuration-from-Apple).  
+When the authorization_code/id_token was requested using the Bundle ID of your iOS/macOS app, then you have to use the Bundle ID as Service ID (to generate the client_secret).  
+On the other hand, not requesting authorization_code/id_token on your own and therefore not performing a token_exchange, Keycloak does the job for you and uses the Service ID.
+
+## Verify the configuration manually
+
+The verification is done by making the so-called OAuth Authorization-Code flow manually.  
+At first you try to get an `authorization_code` from Apple using your Apple-ID credentials.  
+Then you exchange the `authorzation_code` for Keycloak tokens.
+
 **Prerequisites**
 - Postman
 - Chrome (or any other browser than Safari, as it handles Sign-in-with-Apple differently)
@@ -6,7 +21,7 @@
 
 **Phase 1 - Authorization Code**
 1. Open https://webhook.site in order to get your Webhook URL, which we will use as Redirect-URL
-2. Add the Webhook URL to your Service in your Apple Developer Account
+2. Add the Webhook URL as Return-URL to your SIWA-Service in your Apple Developer Account
 3. Prepare the authorization URL
    - `https://appleid.apple.com/auth/authorize?client_id=<Service ID>&redirect_uri=<redirect uri e.g. https://webhook.site/...>&response_mode=form_post&response_type=code id_token&scope=name email`
 4. Open the URL in Chrome
