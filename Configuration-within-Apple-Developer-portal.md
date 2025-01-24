@@ -35,12 +35,3 @@ Following the three steps above you should have Team ID, Service ID, Key ID and 
 Go ahead an paste these values in the Keycloak configuration and try to login using SIWA on your realm via Keycloak's built-in account-console (`https://auth.example.com/realms/test/account`).
 
 If you're interested, you can find a more detailed guide from [Okta here](https://developer.okta.com/blog/2019/06/04/what-the-heck-is-sign-in-with-apple#how-sign-in-with-apple-works-hint-it-uses-oauth-and-oidc).
-
-### Troubleshooting
-
-- `invalid_client` error from Apple: consult this [guide](Troubleshooting-the-configuration-from-Apple) to find out whether the configuration within your Apple Developer portal is valid. You likely need to repeat steps 1-3 of this guide.  
-- `Invalid redirect_uri`: Check the URLs in your Service ID in the Apple Developer portal. These need to match your Keycloak realm.  
-- `Confusing Bundle ID and Service ID`: The ID that started the auth-flow should be used throughout the whole login flow, otherwise you will receive `invalid_client` errors from Apple.  
-This is mostly relevant when testing the configuration manually using this [guide](Troubleshooting-the-configuration-from-Apple).  
-When the authorization_code/id_token was requested using the Bundle ID of your iOS/macOS app, then you have to use the Bundle ID as Service ID (to generate the client_secret).  
-On the other hand, not requesting authorization_code/id_token on your own and therefore not performing a token_exchange, Keycloak does the job for you and uses the Service ID.
