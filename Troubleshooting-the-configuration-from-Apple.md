@@ -11,7 +11,7 @@ On the other hand, not requesting authorization_code/id_token on your own and th
 
 The verification is done by making the so-called OAuth Authorization-Code flow manually.  
 At first you try to get an `authorization_code` from Apple using your Apple-ID credentials.  
-Then you exchange the `authorzation_code` for Keycloak tokens.
+Then you exchange the `authorzation_code` for real tokens.
 
 **Prerequisites**
 - Postman
