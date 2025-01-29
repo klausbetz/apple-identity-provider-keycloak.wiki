@@ -1,6 +1,7 @@
 ## Common issues
 
-- `invalid_client` error from Apple: consult the steps below (_Verify the configuration manually_) to find out whether the configuration within your Apple Developer portal is valid. You likely need to repeat steps 1-3 of this guide.  
+- `invalid_client` error from Apple: consult the steps below (_Verify the configuration manually_) to find out whether the configuration within your Apple Developer portal is valid. You likely need to repeat steps 1-3 of this guide. 
+  - Make sure that the values (Service ID, Team ID, Key ID, p8 Key) from your Apple Developer account match the values in Keycloak. 
 - `Invalid redirect_uri`: Check the URLs in your Service ID in the Apple Developer portal. These need to match your Keycloak realm.  
 - `Confusing Bundle ID and Service ID`: The ID that started the auth-flow should be used throughout the whole login flow, otherwise you will receive `invalid_client` errors from Apple.  
 This is mostly relevant when testing the configuration manually using this [guide](Troubleshooting-the-configuration-from-Apple).  
