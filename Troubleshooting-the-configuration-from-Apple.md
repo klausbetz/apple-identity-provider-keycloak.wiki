@@ -7,6 +7,7 @@
 This is mostly relevant when testing the configuration manually using this [guide](Troubleshooting-the-configuration-from-Apple).  
 When the authorization_code/id_token was requested using the Bundle ID of your iOS/macOS app, then you have to use the Bundle ID as Service ID (to generate the client_secret).  
 On the other hand, not requesting authorization_code/id_token on your own and therefore not performing a token_exchange, Keycloak does the job for you and uses the Service ID.
+- `Cookie not found. Please make sure cookies are enabled in your browser.`: There might be an issue with the general Keycloak configuration. Look at this [issue](https://github.com/klausbetz/apple-identity-provider-keycloak/issues/93#issuecomment-2639379028)
 
 ## Verify the configuration manually
 
